@@ -1,0 +1,15 @@
+<!-- Add this to any page you want to track -->
+<script src="tracker.js"></script>
+<script>
+    // Send tracking data to your analytics dashboard
+    fetch('http://your-dashboard.com/api/track', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            url: window.location.href,
+            referrer: document.referrer,
+            userAgent: navigator.userAgent,
+            timestamp: Date.now()
+        })
+    });
+</script>
